@@ -1,0 +1,36 @@
+# Auto Letter Creator
+
+def create_letter():
+    sender = input("Your Name: ")
+    recipient = input("Recipient Name: ")
+    subject = input("Subject: ")
+    message = input("Message: ")
+
+    letter = f"""
+====================================
+            LETTER
+====================================
+
+From: {sender}
+To: {recipient}
+
+Subject: {subject}
+
+Dear {recipient},
+
+{message}
+
+Thank you for your time.
+
+Sincerely,
+{sender}
+"""
+
+    print(letter)
+
+    with open("letter.txt", "w") as file:
+        file.write(letter)
+
+    print("Letter saved as letter.txt")
+
+create_letter()
